@@ -1,0 +1,10 @@
+p, CUSTOMER, rides, create
+p, CUSTOMER, rides, read_own
+p, CUSTOMER, rides, read_one_own
+p, CUSTOMER, rides, cancel
+
+p, DRIVER, rides, read_available
+p, DRIVER, rides, accept
+p, DRIVER, rides, start
+p, DRIVER, rides, complete
+p, DRIVER, earnings, read
