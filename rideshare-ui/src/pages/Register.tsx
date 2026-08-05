@@ -13,7 +13,8 @@ export default function Register({ goLogin, showMsg }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-
+  const passwordTooShort = password.length > 0 && password.length < 8;
+  
   async function handleSubmit(e: any) {
     e.preventDefault();
 
@@ -21,7 +22,7 @@ export default function Register({ goLogin, showMsg }: Props) {
       showMsg("fill all fields", false);
       return;
     }
-    if (password.length < 8) {
+    if (passwordTooShort) {
       showMsg("password needs 8+ chars", false);
       return;
     }
@@ -67,16 +68,16 @@ export default function Register({ goLogin, showMsg }: Props) {
             <input
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
+              onChange={(e) => setEmail(e.target.value)}/>
           </div>
-          <div className="form-group">
+           <div className="form-group">
             <label>Password</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+            {passwordTooShort && <div className="err">password must be 8+ characters</div>}
           </div>
           <button className="btn btn-blue" style={{ width: "100%" }} disabled={busy}>
             {busy ? "creating..." : "Register"}

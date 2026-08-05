@@ -1,7 +1,8 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState } from "react";
+import type { ReactNode } from "react";
 
 interface ToastStuff {
-  notify: (txt: string, success?: boolean) => void;
+  showMsg: (txt: string, success?: boolean) => void;
 }
 
 const ToastStuff = createContext<ToastStuff | null>(null);
@@ -10,7 +11,7 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const [msg, setMsg] = useState("");
   const [good, setGood] = useState(true);
 
-  const notify = (txt: string, success = true) => {
+  const showMsg = (txt: string, success = true) => {
     setMsg(txt);
     setGood(success);
      
@@ -19,7 +20,7 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <ToastStuff.Provider value={{ notify }}>
+     <ToastStuff.Provider value={{ showMsg }}>
       {msg ? (
         <div
           className={"toast " + (good ? "ok" : "fail")}

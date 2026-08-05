@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { acceptRide, getAvailableRides, getEarnings } from "../api/client";
+import { getAvailableRides, getEarnings } from "../api/client";
 import { formatDate, formatMoney } from "../utils";
 import { useToast } from "../ToastContext";
 import { getSocket } from "../socket";
@@ -10,7 +10,6 @@ export default function DriverHome({ goAvailable }: { goAvailable: () => void })
   const [available, setAvailable] = useState<RideItem[]>([]);
   const [earn, setEarn] = useState<EarningsData | null>(null);
   const [wait, setWait] = useState(true);
-  const [acceptingId, setAcceptingId] = useState("");
 
   function loadAll() {
     setWait(true);
@@ -53,18 +52,6 @@ export default function DriverHome({ goAvailable }: { goAvailable: () => void })
     };
   }, []);
 
-  async function onAccept(rideId: string) {
-    setAcceptingId(rideId);
-    try {
-      await acceptRide(rideId);
-      showMsg("accepted!", true);
-      loadAll();
-    } catch (err: any) {
-      showMsg(err.message, false);
-    }
-    setAcceptingId("");
-  }
-
   if (wait) return <div className="loading">loading dashboard...</div>;
 
   return (
@@ -104,10 +91,9 @@ export default function DriverHome({ goAvailable }: { goAvailable: () => void })
             <span style={{ fontWeight: 700 }}>{formatMoney(r.fare)}</span>
             <button
               className="btn btn-blue btn-sm"
-              disabled={acceptingId === r._id}
-              onClick={() => onAccept(r._id)}
+              onClick={goAvailable}
             >
-              {acceptingId === r._id ? "..." : "Accept"}
+              Accept
             </button>
           </div>
         ))}

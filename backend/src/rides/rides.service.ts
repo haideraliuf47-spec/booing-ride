@@ -62,7 +62,7 @@ export class RidesService {
   }
 
   async cancelRide(customerId: string, rideId: string): Promise<RideDocument> {
-    const cancellable = [RideStatus.REQUESTED, RideStatus.ACCEPTED];
+const cancellable = [RideStatus.REQUESTED, RideStatus.ACCEPTED, RideStatus.IN_PROGRESS];
     let ride: RideDocument | null;
     try {
       // Atomic: the status precondition is checked and applied in a single

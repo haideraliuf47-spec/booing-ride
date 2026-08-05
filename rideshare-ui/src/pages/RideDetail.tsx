@@ -62,7 +62,7 @@ export default function RideDetail({ id, back }: { id: string; back: () => void 
   if (fetching) return <div className="loading">loading ride...</div>;
   if (!ride) return null;
 
-  const canCancel = ride.status === "REQUESTED" || ride.status === "ACCEPTED";
+  const canCancel = ride.status === "REQUESTED" || ride.status === "ACCEPTED" || ride.status === "IN_PROGRESS";
   const center = ride.pickupCoords || ride.dropCoords || { lat: 24.8607, lng: 67.0011 };
 
   return (

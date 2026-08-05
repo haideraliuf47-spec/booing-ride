@@ -35,7 +35,7 @@ export async function request(path: string, options: any = {}) {
     data = {};
   }
 
-  if (res.status === 401) {
+   if (res.status === 401 && options.auth !== false) {
     removeToken();
     window.location.reload();
   }
